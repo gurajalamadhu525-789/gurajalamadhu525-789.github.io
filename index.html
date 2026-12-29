@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurajala Madhu — Aspiring Backend Developer Portfolio</title>
+  <meta name="description" content="3D animated dark portfolio of Gurajala Madhu, B.Tech CSE (2028) student and aspiring Backend Developer skilled in Node.js, Express, REST APIs, MySQL, and MongoDB." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Full-viewport 3D ambient starfield / constellation canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Click/highlight spark burst overlay -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient radial glow orbs + subtle perspective grid -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Desktop magnetic spotlight & cursor ring -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Floating side scroll-section dots (desktop) -->
+  <aside class="side-nav" aria-label="Section quick jump">
+    <a href="#home" class="side-dot active" data-section="home" title="Home"><span>Home</span></a>
+    <a href="#about" class="side-dot" data-section="about" title="About"><span>About</span></a>
+    <a href="#skills" class="side-dot" data-section="skills" title="Skills"><span>Skills</span></a>
+    <a href="#projects" class="side-dot" data-section="projects" title="Projects"><span>Projects</span></a>
+    <a href="#contact" class="side-dot" data-section="contact" title="Contact"><span>Contact</span></a>
+  </aside>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Go to Home">
+        <img src="assets/profile.jpg?v=2" alt="Gurajala Madhu" class="brand-avatar" />
+        <span class="brand-text" id="brandName">Gurajala Madhu</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-pills" role="group" aria-label="Highlight colour theme">
+          <button type="button" class="theme-dot active" data-theme-pick="aurora" title="Aurora theme" aria-label="Aurora theme"></button>
+          <button type="button" class="theme-dot" data-theme-pick="cyber" title="Cyber Neon theme" aria-label="Cyber Neon theme"></button>
+          <button type="button" class="theme-dot" data-theme-pick="solar" title="Solar Gold theme" aria-label="Solar Gold theme"></button>
+          <button type="button" class="theme-dot" data-theme-pick="plasma" title="Plasma theme" aria-label="Plasma theme"></button>
+        </div>
+
+        <button
+          type="button"
+          class="btn-highlight"
+          id="navHighlightBtn"
+          aria-pressed="false"
+          title="Trigger colour highlight animation on all headings"
+        >
+          <span class="btn-spark" aria-hidden="true">✦</span>
+          <span class="btn-label">Show Highlight</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME / HERO SECTION ================= -->
+    <section id="home" class="section hero">
+      <div class="container hero-grid">
+        <div class="hero-content" data-reveal="up">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="availabilityText">Seeking Backend Developer Intern • Summer 2027</span>
+          </div>
+
+          <p class="hero-eyebrow">Hi, I'm <span id="heroName">Gurajala Madhu</span></p>
+
+          <h1 class="hero-title animated-heading" data-heading>
+            <span class="heading-highlight-bg" aria-hidden="true"></span>
+            <span class="heading-text" id="heroRole">Aspiring Backend Developer</span>
+          </h1>
+
+          <p class="hero-subtitle" id="heroTagline">
+            B.Tech CSE student (2028 Batch) from Vijayawada, AP with foundational skills in Node.js, Express, REST APIs, MySQL, and MongoDB — eager to grow into a strong backend engineer.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroHighlightBtn" aria-pressed="false">
+              <span class="btn-spark" aria-hidden="true">✦</span>
+              <span>Highlight Headings</span>
+            </button>
+            <a href="#projects" class="btn btn-secondary">
+              <span>Explore 3D Projects</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-resume>
+              <span>View Resume</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="hero-palette-bar">
+            <span class="meta-label">Accent Mood:</span>
+            <div class="mood-chips" role="group" aria-label="Switch highlight colour mood">
+              <button type="button" class="mood-chip active" data-theme-pick="aurora">Aurora</button>
+              <button type="button" class="mood-chip" data-theme-pick="cyber">Cyber</button>
+              <button type="button" class="mood-chip" data-theme-pick="solar">Solar</button>
+              <button type="button" class="mood-chip" data-theme-pick="plasma">Plasma</button>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <span class="meta-hint">Scroll for 3D reveals</span>
+            <span class="meta-divider" aria-hidden="true">•</span>
+            <span class="meta-hint">Drag 3D sculpture to spin</span>
+            <span class="meta-divider" aria-hidden="true">•</span>
+            <span class="meta-hint">Click any heading to glow</span>
+          </div>
+        </div>
+
+        <!-- Advanced Real-Time 3D Object Stage -->
+        <div class="hero-visual" data-reveal="depth">
+          <div class="canvas-shell" id="canvasShell">
+            <div class="canvas-ring ring-outer" aria-hidden="true"></div>
+            <div class="canvas-ring ring-mid" aria-hidden="true"></div>
+            <div class="canvas-ring ring-inner" aria-hidden="true"></div>
+            <div class="shockwave" id="shockwave" aria-hidden="true"></div>
+            <canvas id="heroCanvas" aria-label="Interactive moving shaded 3D sculpture. Drag to rotate."></canvas>
+
+            <div class="hud-chip hud-top-left">
+              <span class="hud-dot" aria-hidden="true"></span>
+              <span id="hudMode">BLOOM • 3D</span>
+            </div>
+            <div class="hud-chip hud-top-right">
+              <span id="hudEnergy">ENERGY 100%</span>
+            </div>
+            <div class="canvas-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span id="shapeLabel">Torus Knot • 60 FPS</span>
+            </div>
+          </div>
+
+          <div class="shape-switcher" role="group" aria-label="Choose 3D object shape">
+            <button type="button" class="shape-btn active" data-shape="torus">Torus Knot</button>
+            <button type="button" class="shape-btn" data-shape="crystal">Crystal</button>
+            <button type="button" class="shape-btn" data-shape="sphere">Hyper Sphere</button>
+            <button type="button" class="shape-btn" data-shape="helix">Quantum Helix</button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-kicker">01 / About Me</span>
+          <h2 class="section-title animated-heading" data-heading>
+            <span class="heading-highlight-bg" aria-hidden="true"></span>
+            <span class="heading-text">Building Reliable Backend Foundations</span>
+          </h2>
+          <p class="section-desc" id="aboutSummary">
+            B.Tech CSE student with Intermediate MPC (70%) background, building REST APIs and database connections while growing step-by-step as a backend developer.
+          </p>
+        </div>
+
+        <div class="about-top-grid">
+          <figure class="glass-card portrait-card tilt-card" data-reveal="left">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <div class="portrait-halo" aria-hidden="true"></div>
+              <img src="assets/profile.jpg?v=2" alt="Portrait of Gurajala Madhu" class="portrait-img" />
+            </div>
+            <figcaption class="portrait-meta">
+              <h3 class="portrait-name" id="portraitName">Gurajala Madhu</h3>
+              <p class="portrait-sub" id="portraitSub">B.Tech CSE • 2024–2028 Batch</p>
+              <div class="portrait-badges">
+                <span class="mini-badge">📍 Vijayawada, AP</span>
+                <span class="mini-badge">🎓 CGPA 7.0 / 10</span>
+              </div>
+              <div class="portrait-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-resume>View Resume</button>
+                <a href="assets/resume.jpg" download="Gurajala_Madhu_Resume.jpg" class="btn btn-secondary btn-sm">Download ↓</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <article class="glass-card about-card tilt-card" data-reveal="right">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="terminal-head" aria-hidden="true">
+              <span class="t-dot t-red"></span>
+              <span class="t-dot t-amber"></span>
+              <span class="t-dot t-green"></span>
+              <span class="t-title">madhu.profile.js</span>
+            </div>
+            <h3>Career Objective</h3>
+            <p id="aboutStory1">
+              I'm a B.Tech Computer Science &amp; Engineering student at Vikas College of Engineering and Technology (3-1 currently) with a strong analytical Intermediate MPC (70%) background and hands-on basics in Backend Development.
+            </p>
+            <p id="aboutStory2">
+              I'm actively seeking a Backend Developer Internship (Summer 2027) to apply my Node.js, Express, REST API, and MySQL/MongoDB fundamentals while improving JWT authentication, Async/Await, and database design.
+            </p>
+            <div class="code-snippet" aria-label="Developer profile summary">
+              <code><span class="ck">const</span> madhu = { role: <span class="cs">"Backend Intern"</span>, stack: <span class="cs">"Node + Express + SQL"</span>, theme: <span class="cs" id="codeTheme">"aurora"</span> };</code>
+            </div>
+            <div class="info-chips" id="strengthChips">
+              <!-- Populated from PORTFOLIO_DATA -->
+            </div>
+            <div class="about-actions">
+              <button type="button" class="btn btn-inline-highlight" data-trigger-highlight>
+                <span>✦ Trigger Heading Highlight</span>
+              </button>
+              <a href="#contact" class="text-link">Get in touch →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="stats-grid stats-row" id="statsGrid" data-reveal="up">
+          <!-- Populated dynamically with animated counters -->
+        </div>
+
+        <div class="edu-exp-grid" id="eduExpGrid" data-reveal="up">
+          <!-- Populated dynamically with Education & Experience timeline -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-kicker">02 / Skills &amp; Stack</span>
+          <h2 class="section-title animated-heading" data-heading>
+            <span class="heading-highlight-bg" aria-hidden="true"></span>
+            <span class="heading-text">Technical Skills &amp; Fundamentals</span>
+          </h2>
+          <p class="section-desc">
+            Backend basics, databases, programming languages, tools, and core CS fundamentals from my academic and self-learning journey.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter skills by category" data-reveal="up">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="backend">Backend &amp; DB</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="languages">Languages</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="frontend">Frontend &amp; Tools</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="cs">CS Basics</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid" data-reveal="stagger">
+          <!-- Populated dynamically from PORTFOLIO_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION (3D SLIDER) ================= -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-kicker">03 / Featured Work</span>
+          <h2 class="section-title animated-heading" data-heading>
+            <span class="heading-highlight-bg" aria-hidden="true"></span>
+            <span class="heading-text">3D Sliding Project Showcase</span>
+          </h2>
+          <p class="section-desc">
+            Swipe, drag, click side cards, press arrow keys, or turn on Auto-Slide. Open any card's Case Study for full details.
+          </p>
+        </div>
+
+        <div class="slider-wrapper" data-reveal="depth">
+          <button
+            type="button"
+            class="slider-arrow slider-prev"
+            id="prevProject"
+            aria-label="Previous project"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <div
+            class="slider-stage"
+            id="sliderStage"
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="3D Project Cards"
+          >
+            <div class="slider-track" id="sliderTrack">
+              <!-- Populated dynamically from PORTFOLIO_DATA -->
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="slider-arrow slider-next"
+            id="nextProject"
+            aria-label="Next project"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="slider-controls" data-reveal="up">
+          <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Choose a project slide"></div>
+          <div class="slider-counter" id="sliderCounter" aria-live="polite">01 / 05</div>
+          <button type="button" class="autoplay-btn" id="autoplayBtn" aria-pressed="false" title="Toggle auto-slide">
+            <span id="autoplayIcon" aria-hidden="true">▶</span>
+            <span id="autoplayLabel">Auto</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-kicker">04 / Contact</span>
+          <h2 class="section-title animated-heading" data-heading>
+            <span class="heading-highlight-bg" aria-hidden="true"></span>
+            <span class="heading-text">Let's Build Something Bold</span>
+          </h2>
+          <p class="section-desc">
+            Ready to launch a standout 3D site, interactive product demo, or frontend build? Let's connect.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info tilt-card" data-reveal="left">
+            <div class="card-glow" aria-hidden="true"></div>
+            <h3>Direct Contact</h3>
+            <p class="contact-note">
+              Fresher with Backend Basics seeking a Backend Developer Internship (Summer 2027). Feel free to reach out by email or phone.
+            </p>
+
+            <div class="email-box">
+              <div>
+                <span class="email-label">Email</span>
+                <a href="mailto:gurajalamadhu525@gmail.com" class="email-address" id="contactEmail">gurajalamadhu525@gmail.com</a>
+              </div>
+              <button type="button" class="btn-copy" id="copyEmailBtn">Copy</button>
+            </div>
+
+            <div class="email-box">
+              <div>
+                <span class="email-label">Phone</span>
+                <a href="tel:8341609372" class="email-address" id="contactPhone">8341609372</a>
+              </div>
+              <button type="button" class="btn-copy" id="copyPhoneBtn">Copy</button>
+            </div>
+
+            <div class="email-box location-box">
+              <div>
+                <span class="email-label">Location &amp; Languages</span>
+                <span class="location-text">Vijayawada, AP • English (Basic), Telugu (Native), Hindi (Basic)</span>
+              </div>
+            </div>
+
+            <div class="social-links" id="socialLinks">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="highlight-tip">
+              <span>Pro tip:</span> Click
+              <button type="button" class="chip-btn" data-trigger-highlight>✦ Show Highlight</button>
+              to launch a spark burst and illuminate every heading with your chosen colour theme.
+            </div>
+          </div>
+
+          <form class="glass-card contact-form" id="contactForm" data-reveal="right" novalidate>
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Jordan Lee" required />
+            </div>
+            <div class="form-row">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="jordan@example.com" required />
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about your project idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footerYear">2026</span> <span id="footerName">Gurajala Madhu</span>. Seeking Backend Developer Intern (Summer 2027).</p>
+      <div class="footer-links">
+        <button type="button" class="footer-resume-btn" data-open-resume>View Resume</button>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-card resume-modal-card">
+      <button type="button" class="modal-close" id="resumeModalClose" aria-label="Close resume preview">×</button>
+      <div class="resume-modal-head">
+        <div>
+          <h3 class="modal-title" id="resumeModalTitle">Gurajala Madhu — Resume</h3>
+          <p class="resume-modal-sub">B.Tech CSE (2028 Batch) • Aspiring Backend Developer</p>
+        </div>
+        <a href="assets/resume.jpg" download="Gurajala_Madhu_Resume.jpg" class="btn btn-primary btn-sm">Download Resume ↓</a>
+      </div>
+      <div class="resume-img-wrap">
+        <img src="assets/resume.jpg" alt="Resume of Gurajala Madhu" class="resume-img" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Study 3D Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">×</button>
+      <div class="modal-banner" id="modalBanner">
+        <span class="project-index" id="modalIndex">01</span>
+        <span class="modal-badge" id="modalCategory">Featured Build</span>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-metrics" id="modalMetrics"></div>
+      <ul class="modal-highlights" id="modalHighlights"></ul>
+      <div class="project-tags" id="modalTags"></div>
+      <div class="modal-actions">
+        <a href="#contact" class="btn btn-primary" id="modalCta">Discuss a Similar Build ↗</a>
+        <button type="button" class="btn btn-secondary" id="modalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
